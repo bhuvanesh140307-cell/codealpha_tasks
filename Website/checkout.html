@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Checkout | Best Shoe Store</title>
+
+<!-- Google Fonts -->
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+/* BODY */
+body {
+    font-family: 'Poppins', sans-serif;
+    min-height: 100vh;
+    background:
+        linear-gradient(rgba(92, 58, 27, 0.8), rgba(46, 27, 10, 0.9)),
+        url('Images/image13.png') no-repeat center center fixed;
+    background-size: cover;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+/* WRAPPER */
+.wrapper {
+    width: 100%;
+    max-width: 1000px;
+    padding: 20px;
+}
+
+/* TITLE */
+h1 {
+    text-align: center;
+    font-family: 'Playfair Display', serif;
+    font-size: 36px;
+    color: #fff;
+    margin-bottom: 40px;
+    text-shadow: 0 6px 18px rgba(0,0,0,0.7);
+}
+
+/* CONTAINER */
+.container {
+    display: flex;
+    gap: 40px;
+    justify-content: center;
+    flex-wrap: wrap;
+}
+
+/* CARD */
+.card {
+    background: rgba(255, 248, 240, 0.97);
+    padding: 30px;
+    border-radius: 22px;
+    box-shadow: 0 25px 45px rgba(0,0,0,0.45);
+    width: 380px;
+}
+
+/* INPUT */
+input {
+    width: 100%;
+    padding: 14px;
+    margin-bottom: 16px;
+    border-radius: 10px;
+    border: 1px solid #d2b48c;
+    font-size: 15px;
+}
+
+input:focus {
+    outline: none;
+    border-color: #6b3f1d;
+}
+
+/* PRODUCT NAME */
+.product-name {
+    text-align: center;
+    font-weight: 600;
+    margin-bottom: 10px;
+    color: #4a2d0b;
+}
+
+/* TOTAL */
+.total {
+    text-align: center;
+    font-size: 18px;
+    font-weight: 600;
+    margin: 18px 0;
+    color: #6b3f1d;
+}
+
+/* BUTTON */
+button {
+    width: 100%;
+    padding: 14px;
+    border-radius: 30px;
+    border: none;
+    font-size: 16px;
+    font-weight: 500;
+    color: white;
+    cursor: pointer;
+    background: linear-gradient(135deg, #6b3f1d, #3b1f0b);
+    transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+button:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 12px 25px rgba(0,0,0,0.4);
+}
+
+/* QR */
+.qr-title {
+    text-align: center;
+    font-weight: 600;
+    margin-bottom: 12px;
+    color: #6b3f1d;
+}
+
+#qrcode {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 240px;
+}
+
+/* RESPONSIVE */
+@media (max-width: 768px) {
+    h1 {
+        font-size: 28px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="wrapper">
+    <h1>Secure Checkout</h1>
+
+    <div class="container">
+
+        <!-- FORM CARD -->
+        <div class="card">
+            <div class="product-name" id="productName">Product Name</div>
+
+            <form id="checkoutForm">
+                <input type="text" id="name" placeholder="Full Name" required>
+                <input type="text" id="address" placeholder="Address" required>
+                <input type="tel" id="mobile" placeholder="Mobile Number" required>
+
+                <div class="total" id="totalAmount">Total Amount: ₹0</div>
+
+                <button type="submit">Generate Payment QR & Send WhatsApp</button>
+            </form>
+        </div>
+
+        <!-- QR CARD -->
+        <div class="card">
+            <div class="qr-title" id="qrTitle">Scan & Pay</div>
+            <div id="qrcode"></div>
+        </div>
+
+    </div>
+</div>
+
+<!-- QR Library -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+
+<script>
+// Get URL parameters
+const params = new URLSearchParams(window.location.search);
+const price = params.get('price') || 0;
+const product = params.get('product') || 'Best Shoe';
+
+// Update UI
+document.getElementById('totalAmount').innerText = `Total Amount: ₹${price}`;
+document.getElementById('qrTitle').innerText = `Scan & Pay ₹${price}`;
+document.getElementById('productName').innerText = product;
+
+const form = document.getElementById('checkoutForm');
+
+form.addEventListener('submit', function(e) {
+    e.preventDefault();
+
+    const name = document.getElementById('name').value;
+    const address = document.getElementById('address').value;
+    const mobile = document.getElementById('mobile').value;
+
+    // Create UPI payment QR
+    const paymentLink = `upi://pay?pa=yourupiid@bank&pn=BestShoeStore&am=${price}&tn=Payment for ${product} - ${name}`;
+    document.getElementById('qrcode').innerHTML = "";
+    new QRCode(document.getElementById("qrcode"), {
+        text: paymentLink,
+        width: 200,
+        height: 200
+    });
+
+    // Prepare WhatsApp message
+    const message = `Hello! I want to place an order:\n\nProduct: ${product}\nPrice: ₹${price}\nName: ${name}\nAddress: ${address}\nMobile: ${mobile}`;
+    
+    // Encode message for URL
+    const encodedMessage = encodeURIComponent(message);
+
+    // WhatsApp link (replace your number with your own, include country code)
+    const whatsappNumber = "9361369441"; // <-- Replace with your number
+    const whatsappLink = `https://wa.me/${whatsappNumber}?text=${encodedMessage}`;
+
+    // Open WhatsApp in new tab
+    window.open(whatsappLink, "_blank");
+});
+</script>
+
+</body>
+</html>

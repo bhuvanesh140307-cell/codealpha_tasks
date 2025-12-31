@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Women;s Collection | Best Shoe Store</title>
+
+<!-- Google Fonts -->
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+<style>
+/* RESET */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+/* BODY */
+body {
+    font-family: 'Poppins', sans-serif;
+    background: #f4f2ef;
+    color: #333;
+}
+
+/* HEADER */
+header {
+    background: linear-gradient(135deg, #2c1a04, #4a2d0b);
+    padding: 30px 20px;
+    text-align: center;
+    color: white;
+}
+header {
+    position: relative; /* REQUIRED */
+}
+
+/* CONTACT INFO */
+.contact-info {
+    position: absolute;
+    top: 20px;
+    right: 20px;
+    text-align: right;
+    font-size: 17px;
+}
+
+.contact-info span {
+    display: block;
+    color: #f0eeea;
+}
+
+/* MOBILE FIX */
+@media (max-width: 600px) {
+    .contact-info {
+        position: static;
+        text-align: center;
+        margin-bottom: 10px;
+    }
+}
+
+
+header h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: 36px;
+    letter-spacing: 1px;
+}
+
+header a {
+    display: inline-block;
+    margin-top: 10px;
+    color: #f0d9a6;
+    text-decoration: none;
+    font-size: 14px;
+}
+
+header a:hover {
+    text-decoration: underline;
+}
+
+/* SECTION */
+.section {
+    max-width: 1200px;
+    margin: 60px auto;
+    padding: 0 20px;
+}
+
+.section h2 {
+    text-align: center;
+    font-family: 'Playfair Display', serif;
+    font-size: 30px;
+    margin-bottom: 50px;
+    color: #2c1a04;
+}
+
+/* GRID */
+.grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 35px;
+}
+
+/* CARD */
+.card {
+    background: white;
+    border-radius: 18px;
+    padding: 18px;
+    text-align: center;
+    box-shadow: 0 12px 25px rgba(0,0,0,0.12);
+    transition: transform 0.35s ease, box-shadow 0.35s ease;
+}
+
+.card:hover {
+    transform: translateY(-10px);
+    box-shadow: 0 18px 35px rgba(0,0,0,0.18);
+}
+
+.card img {
+    width: 100%;
+    height: 220px;
+    object-fit: cover;
+    border-radius: 14px;
+}
+
+/* TEXT */
+.card h3 {
+    margin: 18px 0 8px;
+    font-size: 18px;
+    font-weight: 600;
+}
+
+.price {
+    font-size: 16px;
+    font-weight: 600;
+    color: #4a2d0b;
+    margin-bottom: 14px;
+}
+
+/* BUTTON */
+button {
+    padding: 12px 26px;
+    background: linear-gradient(135deg, #4a2d0b, #2c1a04);
+    color: white;
+    border: none;
+    border-radius: 30px;
+    font-size: 14px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: background 0.3s ease, transform 0.2s ease;
+}
+
+button:hover {
+    background: linear-gradient(135deg, #2c1a04, #4a2d0b);
+    transform: scale(1.05);
+}
+
+/* FOOTER */
+footer {
+    background: #1c1c1c;
+    color: #aaa;
+    text-align: center;
+    padding: 18px;
+    margin-top: 70px;
+    font-size: 14px;
+}
+
+/* RESPONSIVE */
+@media (max-width: 600px) {
+    header h1 {
+        font-size: 28px;
+    }
+
+    .section h2 {
+        font-size: 24px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<!-- HEADER -->
+<header>
+    <div class="contact-info">
+        <span>📞 +91 9361369000</span>
+        <span>✉️ Abin74850@gmail.com</span>
+    </div>
+    <h1> Womens Collection</h1>
+    <a href="index.html">← Back to Home</a>
+</header>
+
+<!-- PRODUCTS -->
+<section class="section">
+    <h2>Premium Footwear</h2>
+
+    <div class="grid">
+
+        <div class="card">
+            <img src="Images/images 1.jpg" alt="Brown Leather Formal Shoe">
+            <h3>Black formal shoe</h3>
+            <p class="price">₹999</p>
+            <button onclick="location.href='checkout.html?name=Brown- leather formal shoe&price=999'">Add to Cart</button>
+        </div>
+
+        <div class="card">
+            <img src="Images/images 2.jpg" alt=" Classy shoe for women">
+            <h3>Classy shoe for women</h3>
+            <p class="price">₹1,999</p>
+            <button onclick="location.href='checkout.html?name=Classy shoe for women&price=1,199'">Add to Cart</button>
+        </div>
+
+        <div class="card">
+            <img src="Images/images 3.jpg" alt="Pink casual shoe">
+            <h3>Pink casual shoe</h3>
+            <p class="price">₹599</p>
+            <button onclick="location.href='checkout.html?name=Pink casual shoe&price=599'">Add to Cart</button>
+        </div>
+
+        <div class="card">
+            <img src="Images/images 4.jpg" alt="White Casual shoe">
+            <h3> White Casual shoe</h3>
+            <p class="price">₹999</p>
+            <button onclick="location.href='checkout.html?name=White Casual shoe&price=999'">Add to Cart</button>
+        </div>
+        <div class="card">
+            <img src="Images/images 5.jpg" alt="Purple womens casual shoe">
+            <h3>Purple womens casual shoe</h3>
+            <p class="price">₹999</p>
+            <button onclick="location.href='checkout.html?name=Purple womens casual shoe&price=999'">Add to Cart</button>
+        </div>
+        <div class="card">
+            <img src="Images/images 6.jpg" alt="Marron shiny sandal">
+            <h3> Marron shiny sandal</h3>
+            <p class="price">₹849</p>
+            <button onclick="location.href='checkout.html?name=Marron shiny sandal&price=849'">Add to Cart</button>
+        </div>
+        <div class="card">
+            <img src="Images/images 7.jpg" alt="Casual sandals">
+            <h3>Casual sandals</h3>
+            <p class="price">₹499</p>
+            <button onclick="location.href='checkout.html?name=Casual sandals&price=499'">Add to Cart</button>
+        </div>
+        <div class="card">
+            <img src="Images/images 8.jpg" alt="Ethnic sandals">
+            <h3>Ethnic sandals</h3>
+            <p class="price">₹699</p>
+            <button onclick="location.href='checkout.html?name=Ethnic sandals&price=699'">Add to Cart</button>
+        </div>
+        <div class="card">
+            <img src="Images/images 9.jpg" alt="Black sandal">
+            <h3>Black sandal</h3>
+            <p class="price">₹650</p>
+            <button onclick="location.href='checkout.html?name=Black sandal&price=650'">Add to Cart</button>
+        </div>
+        <div class="card">
+            <img src="Images/images 10.jpg" alt="Brown wedge sandal">
+            <h3>Brown wedge sandal</h3>
+            <p class="price">₹799</p>
+            <button onclick="location.href='checkout.html?name=Brown wedge sandal&price=799'">Add to Cart</button>
+        </div>
+        <div class="card">
+            <img src="Images/images 11.jpg" alt="casual sandals ">
+            <h3>Casual sandals</h3>
+            <p class="price">₹899</p>
+            <button onclick="location.href='checkout.html?name=Casual sandals&price=899'">Add to Cart</button>
+        </div>
+        <div class="card">
+            <img src="Images/images 12.jpg" alt="Belt type casual sandals">">
+            <h3>Belt type casual sandals</h3>
+            <p class="price">₹999</p>
+            <button onclick="location.href='checkout.html?name=Belt type casual sandals&price=999'">Add to Cart</button>
+        </div>
+
+    </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+    © 2025 Best Shoe Store • Crafted with Style
+</footer>
+
+</body>
+</html>
